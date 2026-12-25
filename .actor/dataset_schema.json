@@ -3,7 +3,6 @@
     "title": "K-Beauty brand store products",
     "description": "One flat row per matched product (lowest variant price as the product price, with the full variant list, sizes in mL/g and price per 10 mL/g).",
     "fields": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
             "productId": {"type": "string", "title": "Product ID", "description": "Shopify product ID (as a string).", "example": "10520169316568"},

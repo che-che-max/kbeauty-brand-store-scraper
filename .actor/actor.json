@@ -2,7 +2,7 @@
     "$schema": "https://apify.com/schemas/v1/actor.ide.json",
     "actorSpecification": 1,
     "name": "kbeauty-brand-store-scraper",
-    "title": "K-Beauty Brand Store Catalog — Official DTC Stores (K-뷰티 공식몰 카탈로그)",
+    "title": "K-Beauty Brand Store Catalog — Official DTC Stores (K-뷰티 공식몰)",
     "description": "Collect normalized product data from 30 official K-beauty brand Shopify stores (COSRX, Beauty of Joseon, Anua, Innisfree US, TIRTIR, ...) via public products.json: prices, discounts, variants, stock, sizes in mL/g and price per 10 mL. Free mock mode included.",
     "version": "0.1",
     "buildTag": "latest",

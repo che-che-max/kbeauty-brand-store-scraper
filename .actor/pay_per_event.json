@@ -1,0 +1,7 @@
+{
+    "product-result": {
+        "eventTitle": "Product result",
+        "eventDescription": "One matched product row pushed to the dataset in live mode. Not charged in mock mode, for filtered-out products, for store errors or when the store is skipped by robots.txt.",
+        "eventPriceUsd": 0.001
+    }
+}

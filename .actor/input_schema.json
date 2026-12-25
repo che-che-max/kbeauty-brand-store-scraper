@@ -1,0 +1,137 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "K-Beauty Brand Store Catalog input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "brands": {
+            "sectionCaption": "1. What to collect",
+            "sectionDescription": "Pick one or more of the 30 curated official K-beauty brand Shopify stores. Leave the selection empty to scan all 30. Extra Shopify stores can be added with 'customStores' (they are added to the selection, never replaced by it).",
+            "title": "Brands (official Shopify stores)",
+            "type": "array",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["cosrx", "beauty-of-joseon", "sokoglam", "peach-and-lily", "anua", "medicube", "iunik", "roundlab", "torriden", "haruharuwonder", "krave-beauty", "glow-recipe", "aprilskin", "mediheal", "by-wishtrend", "then-i-met-you", "celimax", "rovectin", "house-of-hur", "mixsoon", "tirtir", "innisfree-us", "sulwhasoo-us", "laneige-us", "biodance", "holika-holika", "klairs", "seoulceuticals", "wishtrend", "manyo"],
+                "enumTitles": ["COSRX — www.cosrx.com", "Beauty of Joseon — beautyofjoseon.com", "Soko Glam — sokoglam.com", "Peach & Lily — peachandlily.com", "Anua — anua.com", "Medicube — medicube.us", "iUNIK — iunik.com", "Round Lab — roundlab.com", "Torriden — torriden.us", "Haruharu Wonder — haruharuwonder.com", "Krave Beauty — kravebeauty.com", "Glow Recipe — glowrecipe.com", "Aprilskin — aprilskin.us", "Mediheal — mediheal.com", "By Wishtrend — bywishtrend.com", "Then I Met You — thenimetyou.com", "Celimax — celimax.com", "Rovectin — rovectin.com", "House of Hur — houseofhur.com", "Mixsoon — mixsoon.us", "TIRTIR — tirtir.us", "Innisfree (US) — us.innisfree.com", "Sulwhasoo (US) — us.sulwhasoo.com", "Laneige (US) — us.laneige.com", "Biodance — biodance.com", "Holika Holika — holikaholika.com", "Dear, Klairs — klairs.com", "Seoul Ceuticals — seoulceuticals.com", "Wishtrend — wishtrend.com", "Ma:nyo — manyo.us"]
+            },
+            "description": "Curated registry of 30 official K-beauty brand stores that expose the public Shopify products.json endpoint (verified 2026-12-25). Empty selection = all 30 brands. Selected brands and customStores are combined.",
+            "prefill": ["cosrx", "beauty-of-joseon"],
+            "example": ["cosrx", "beauty-of-joseon", "tirtir"]
+        },
+        "customStores": {
+            "title": "Extra Shopify store domains (optional)",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Additional public Shopify storefronts to scan, e.g. yourbrand.com or https://www.yourbrand.com. Domains are normalized (scheme and path removed). A store is skipped when its robots.txt disallows /products.json for this Actor's user agent (respectRobotsTxt). Stores that are not Shopify (no /products.json) are reported in SUMMARY stats.brandErrors and do not stop the run.",
+            "placeholderValue": "yourbrand.com",
+            "example": ["yourbrand.com"]
+        },
+        "keywords": {
+            "title": "Keywords (any match)",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Keep only products whose title, tags, productType, vendor or description text contains at least one of these keywords (case-insensitive substring match). Leave empty to keep everything. Example: snail, retinol, sunscreen, PDRN.",
+            "placeholderValue": "snail",
+            "example": ["snail", "sunscreen"]
+        },
+        "excludeKeywords": {
+            "title": "Exclude keywords",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Drop products whose title, tags, productType, vendor or description text contains any of these keywords (case-insensitive). Applied after 'keywords'.",
+            "placeholderValue": "gift",
+            "example": ["bundle", "gift"]
+        },
+        "onSaleOnly": {
+            "title": "On sale only",
+            "type": "boolean",
+            "default": false,
+            "description": "Keep only products where at least one variant has a compare-at price higher than its current price (discount)."
+        },
+        "inStockOnly": {
+            "title": "In stock only",
+            "type": "boolean",
+            "default": false,
+            "description": "Keep only products where at least one variant is currently available."
+        },
+        "minPrice": {
+            "title": "Min price (store currency)",
+            "type": "number",
+            "description": "Minimum product price (the lowest variant price). Compared in each store's own currency from /meta.json (all 30 curated stores use USD); no currency conversion is applied. Leave empty for no minimum.",
+            "example": 10
+        },
+        "maxPrice": {
+            "title": "Max price (store currency)",
+            "type": "number",
+            "description": "Maximum product price (the lowest variant price), in the store's own currency. Leave empty for no maximum. Must be greater than or equal to minPrice.",
+            "example": 40
+        },
+        "publishedSince": {
+            "title": "Published since (UTC date)",
+            "type": "string",
+            "editor": "datepicker",
+            "dateType": "absolute",
+            "pattern": "^(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "Keep only products first published on or after this date (YYYY-MM-DD, compared in UTC). Shopify's published_at values with timezone offsets are converted to UTC first. Leave empty for no date filter.",
+            "example": "2026-11-01"
+        },
+        "excludeZeroPrice": {
+            "title": "Exclude zero-price products",
+            "type": "boolean",
+            "default": true,
+            "description": "Skip products whose lowest variant price is 0 (free gift / placeholder listings such as '100% off' bundle gifts that several stores keep as $0 products). Set false to include them."
+        },
+        "maxProductsPerBrand": {
+            "title": "Max products per brand (0 = no limit)",
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "description": "Stop after this many matched products per brand (after filtering). 0 means no limit (up to maxPagesPerBrand x 250 products are fetched per brand). Keep it small to cap your pay-per-event cost."
+        },
+        "mode": {
+            "sectionCaption": "2. Run mode",
+            "title": "Run mode",
+            "type": "string",
+            "editor": "select",
+            "enum": ["live", "mock"],
+            "enumTitles": [
+                "Live — fetch the public Shopify JSON of the selected stores",
+                "Mock / dry-run — bundled synthetic sample data, no network call"
+            ],
+            "default": "live",
+            "description": "Live mode calls https://{domain}/products.json and /meta.json on the selected Shopify stores. Mock mode never touches the network and returns deterministic synthetic products so you can try the input form, filters and output columns; every mock row has mock=true and dataSource=\"mock\" and mock runs are never charged. In mock mode only the selected brands (or 4 sample brands when none are selected) are simulated, 6 samples per brand."
+        },
+        "requestDelayMs": {
+            "sectionCaption": "3. Advanced — rate limits, retries and robots.txt",
+            "title": "Delay between HTTP requests (ms)",
+            "type": "integer",
+            "default": 400,
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Pause between consecutive HTTP requests to the stores. Shopify asks agents to back off on HTTP 429; raise this value (e.g. 1000) if you see rate limiting."
+        },
+        "maxRetries": {
+            "title": "Max retries on HTTP 429 / 5xx / network errors",
+            "type": "integer",
+            "default": 4,
+            "minimum": 0,
+            "maximum": 8,
+            "description": "Number of retries with exponential backoff and jitter. HTTP 429 responses respect the Retry-After header when present. HTTP 400/401/403/404 responses are never retried (they need a fix in the store or the input) and are reported in SUMMARY stats.brandErrors."
+        },
+        "respectRobotsTxt": {
+            "title": "Respect robots.txt",
+            "type": "boolean",
+            "default": true,
+            "description": "Before fetching a store, download its robots.txt and skip the store if /products.json is disallowed for this Actor's user agent (KBeautyBrandCatalogBot/0.1). A 404 robots.txt is treated as 'allowed'; any other non-200 status skips the store. Keep this on."
+        },
+        "maxPagesPerBrand": {
+            "title": "Max products.json pages per brand",
+            "type": "integer",
+            "default": 40,
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Safety cap on the products.json pagination loop. Each page has up to 250 products, so 40 pages = up to 10,000 products per brand."
+        }
+    }
+}

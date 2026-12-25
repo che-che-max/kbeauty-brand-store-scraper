@@ -1,0 +1,201 @@
+{
+    "actorSpecification": 1,
+    "title": "K-Beauty brand store products",
+    "description": "One flat row per matched product (lowest variant price as the product price, with the full variant list, sizes in mL/g and price per 10 mL/g).",
+    "fields": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+            "productId": {"type": "string", "title": "Product ID", "description": "Shopify product ID (as a string).", "example": "10520169316568"},
+            "brand": {"type": "string", "title": "Brand", "description": "Brand display name (or the domain for custom stores).", "example": "COSRX"},
+            "brandId": {"type": "string", "title": "Brand ID", "description": "Registry brand ID (e.g. cosrx) or the normalized domain for custom stores.", "example": "cosrx"},
+            "storeDomain": {"type": "string", "title": "Store domain", "description": "Shopify storefront domain the product was read from.", "example": "www.cosrx.com"},
+            "productUrl": {"type": "string", "title": "Product URL", "description": "Public product page URL: https://{storeDomain}/products/{handle}.", "example": "https://www.cosrx.com/products/advanced-snail-96-mucin-power-essence"},
+            "title": {"type": "string", "title": "Title", "description": "Product title exactly as published by the store.", "example": "Advanced Snail 96 Mucin Power Essence"},
+            "handle": {"type": "string", "title": "Handle", "description": "Shopify URL handle (slug).", "example": "advanced-snail-96-mucin-power-essence"},
+            "vendor": {"type": ["string", "null"], "title": "Vendor", "description": "Shopify vendor field, or null when empty.", "example": "COSRX Official"},
+            "productType": {"type": ["string", "null"], "title": "Product type", "description": "Shopify product_type, or null when empty.", "example": "Ampoule/Serum"},
+            "tags": {"type": "array", "title": "Tags", "description": "Shopify tags as a de-duplicated array of strings.", "items": {"type": "string"}, "example": ["snail", "essence"]},
+            "tagCount": {"type": "integer", "title": "Tag count", "description": "Number of tags (tags.length).", "example": 2},
+            "price": {"type": ["number", "null"], "title": "Price", "description": "Lowest variant price in the store's currency (the representative variant). null when the product has no variants.", "example": 29.0},
+            "compareAtPrice": {"type": ["number", "null"], "title": "Compare-at price", "description": "Compare-at (original) price of the representative variant, only when it is higher than price; otherwise null.", "example": 35.0},
+            "discountPercent": {"type": "number", "title": "Discount %", "description": "(compareAtPrice - price) / compareAtPrice x 100, rounded to 1 decimal. 0 when not on sale.", "example": 17.1},
+            "onSale": {"type": "boolean", "title": "On sale", "description": "true when at least one variant has a compare-at price higher than its price.", "example": true},
+            "priceMax": {"type": ["number", "null"], "title": "Max variant price", "description": "Highest variant price in the store's currency. null when the product has no variants.", "example": 45.0},
+            "currency": {"type": ["string", "null"], "title": "Currency", "description": "ISO currency code from the store's /meta.json (all 30 curated stores use USD).", "example": "USD"},
+            "variantCount": {"type": "integer", "title": "Variant count", "description": "Number of variants in the product.", "example": 2},
+            "variantsInStock": {"type": "integer", "title": "Variants in stock", "description": "Number of variants whose available flag is true.", "example": 2},
+            "inStock": {"type": "boolean", "title": "In stock", "description": "true when at least one variant is available.", "example": true},
+            "variantTitles": {"type": "array", "title": "Variant titles", "description": "Variant option titles in store order (e.g. 50ml, 100ml, Default Title).", "items": {"type": "string"}, "example": ["50ml", "100ml"]},
+            "variants": {
+                "type": "array",
+                "title": "Variants",
+                "description": "Full variant list with per-variant price, SKU, stock and parsed size.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {"type": ["string", "null"]},
+                        "title": {"type": ["string", "null"]},
+                        "sku": {"type": ["string", "null"]},
+                        "price": {"type": ["number", "null"]},
+                        "compareAtPrice": {"type": ["number", "null"]},
+                        "available": {"type": "boolean"},
+                        "grams": {"type": ["integer", "null"]},
+                        "sizeMl": {"type": ["number", "null"]},
+                        "sizeG": {"type": ["number", "null"]},
+                        "pricePer10ml": {"type": ["number", "null"]},
+                        "pricePer10g": {"type": ["number", "null"]}
+                    }
+                }
+            },
+            "sizeSource": {"type": ["string", "null"], "title": "Size source", "description": "Where the product-level size was found: variant (representative variant title), title (product title), description (body text) or null when none was found.", "example": "variant"},
+            "sizeText": {"type": ["string", "null"], "title": "Size text", "description": "The size token that was parsed, e.g. '100 mL' or '1.69 fl oz'.", "example": "100 mL"},
+            "sizeMl": {"type": ["number", "null"], "title": "Size (mL)", "description": "Volume in millilitres: ml, l (x1000), fl oz (x29.5735). null when no volume was found.", "example": 100.0},
+            "sizeG": {"type": ["number", "null"], "title": "Size (g)", "description": "Weight in grams: g, kg (x1000), oz (x28.3495). null when no weight was found.", "example": null},
+            "pricePer10ml": {"type": ["number", "null"], "title": "Price per 10 mL", "description": "price / sizeMl x 10, rounded to 2 decimals. null when sizeMl is missing or price is 0.", "example": 2.9},
+            "pricePer10g": {"type": ["number", "null"], "title": "Price per 10 g", "description": "price / sizeG x 10, rounded to 2 decimals. null when sizeG is missing or price is 0.", "example": null},
+            "imageCount": {"type": "integer", "title": "Image count", "description": "Number of product images with an image URL.", "example": 6},
+            "featuredImage": {"type": ["string", "null"], "title": "Featured image", "description": "URL of the first product image, or null.", "example": "https://cdn.shopify.com/s/files/.../image.jpg"},
+            "imageUrls": {"type": "array", "title": "Image URLs", "description": "All product image URLs in store order.", "items": {"type": "string"}, "example": ["https://cdn.shopify.com/.../image.jpg"]},
+            "descriptionText": {"type": "string", "title": "Description text", "description": "body_html converted to plain text (tags and scripts removed, entities decoded), trimmed to 4000 characters.", "example": "Lightweight essence with 96% snail secretion filtrate..."},
+            "publishedAt": {"type": ["string", "null"], "title": "Published at", "description": "First publication time converted to UTC (ISO 8601, e.g. 2026-12-21T07:18:09Z).", "example": "2026-12-21T07:18:09Z"},
+            "createdAt": {"type": ["string", "null"], "title": "Created at", "description": "Product creation time in UTC (ISO 8601).", "example": "2026-12-21T07:18:05Z"},
+            "updatedAt": {"type": ["string", "null"], "title": "Updated at", "description": "Last update time in UTC (ISO 8601).", "example": "2026-12-24T12:00:00Z"},
+            "dataSource": {"type": "string", "title": "Data source", "description": "shopify-products-json (live) or mock (synthetic sample data).", "example": "shopify-products-json"},
+            "mock": {"type": "boolean", "title": "Mock", "description": "true when the row contains synthetic mock data.", "example": false},
+            "fetchedAt": {"type": "string", "title": "Fetched at", "description": "UTC timestamp when the run fetched the data (ISO 8601).", "example": "2026-12-25T00:10:00.000Z"}
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "brand",
+                    "title",
+                    "price",
+                    "compareAtPrice",
+                    "discountPercent",
+                    "onSale",
+                    "inStock",
+                    "sizeText",
+                    "pricePer10ml",
+                    "currency",
+                    "productUrl",
+                    "dataSource"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "brand": {"label": "Brand", "format": "text"},
+                    "title": {"label": "Title", "format": "text"},
+                    "price": {"label": "Price", "format": "number"},
+                    "compareAtPrice": {"label": "Compare at", "format": "number"},
+                    "discountPercent": {"label": "Discount %", "format": "number"},
+                    "onSale": {"label": "On sale", "format": "boolean"},
+                    "inStock": {"label": "In stock", "format": "boolean"},
+                    "sizeText": {"label": "Size", "format": "text"},
+                    "pricePer10ml": {"label": "Price / 10 mL", "format": "number"},
+                    "currency": {"label": "Currency", "format": "text"},
+                    "productUrl": {"label": "Product URL", "format": "link"},
+                    "dataSource": {"label": "Source", "format": "text"}
+                }
+            }
+        },
+        "pricing": {
+            "title": "Pricing & sizes",
+            "transformation": {
+                "fields": [
+                    "brand",
+                    "title",
+                    "price",
+                    "compareAtPrice",
+                    "discountPercent",
+                    "onSale",
+                    "priceMax",
+                    "currency",
+                    "sizeSource",
+                    "sizeText",
+                    "sizeMl",
+                    "sizeG",
+                    "pricePer10ml",
+                    "pricePer10g",
+                    "variantCount",
+                    "variantsInStock",
+                    "inStock",
+                    "productUrl"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "brand": {"label": "Brand", "format": "text"},
+                    "title": {"label": "Title", "format": "text"},
+                    "price": {"label": "Price", "format": "number"},
+                    "compareAtPrice": {"label": "Compare at", "format": "number"},
+                    "discountPercent": {"label": "Discount %", "format": "number"},
+                    "onSale": {"label": "On sale", "format": "boolean"},
+                    "priceMax": {"label": "Max price", "format": "number"},
+                    "currency": {"label": "Currency", "format": "text"},
+                    "sizeSource": {"label": "Size source", "format": "text"},
+                    "sizeText": {"label": "Size", "format": "text"},
+                    "sizeMl": {"label": "mL", "format": "number"},
+                    "sizeG": {"label": "g", "format": "number"},
+                    "pricePer10ml": {"label": "Price / 10 mL", "format": "number"},
+                    "pricePer10g": {"label": "Price / 10 g", "format": "number"},
+                    "variantCount": {"label": "Variants", "format": "number"},
+                    "variantsInStock": {"label": "In stock", "format": "number"},
+                    "inStock": {"label": "Available", "format": "boolean"},
+                    "productUrl": {"label": "Product URL", "format": "link"}
+                }
+            }
+        },
+        "all": {
+            "title": "All fields (CSV-ready)",
+            "transformation": {
+                "fields": [
+                    "productId",
+                    "brand",
+                    "brandId",
+                    "storeDomain",
+                    "productUrl",
+                    "title",
+                    "handle",
+                    "vendor",
+                    "productType",
+                    "tags",
+                    "tagCount",
+                    "price",
+                    "compareAtPrice",
+                    "discountPercent",
+                    "onSale",
+                    "priceMax",
+                    "currency",
+                    "variantCount",
+                    "variantsInStock",
+                    "inStock",
+                    "variantTitles",
+                    "variants",
+                    "sizeSource",
+                    "sizeText",
+                    "sizeMl",
+                    "sizeG",
+                    "pricePer10ml",
+                    "pricePer10g",
+                    "imageCount",
+                    "featuredImage",
+                    "imageUrls",
+                    "descriptionText",
+                    "publishedAt",
+                    "createdAt",
+                    "updatedAt",
+                    "dataSource",
+                    "mock",
+                    "fetchedAt"
+                ]
+            },
+            "display": {"component": "table"}
+        }
+    }
+}

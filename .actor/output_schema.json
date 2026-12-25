@@ -1,0 +1,20 @@
+{
+    "$schema": "https://apify.com/schemas/v1/output.ide.json",
+    "actorOutputSchemaVersion": 1,
+    "title": "Output schema of the K-Beauty Brand Store Catalog",
+    "description": "Product rows in the default dataset and the JSON run summary stored in the default key-value store under the SUMMARY record.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Product results",
+            "description": "One flat row per matched product: price, compare-at price, discount, variants and stock, parsed size in mL/g, price per 10 mL/g, tags, images and description text. Available as JSON, CSV, Excel and XML through the dataset API. In Apify Console the table can be switched between the Overview, Pricing & sizes and All fields views defined in dataset_schema.json.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "JSON run summary stored as the SUMMARY record in the default key-value store: stats (brands requested/scanned/failed, brandErrors, api calls, products fetched/matched/pushed, filtered-out breakdown), totals (in stock, on sale, with size), priceStats (min/median/mean/max), currencyCounts, topBrandsByProducts, saleHighlights, newestProducts, applied options and billing (enabled, billedEvents, limitReached, pushedRows).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

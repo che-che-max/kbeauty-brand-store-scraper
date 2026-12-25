@@ -1,0 +1,8 @@
+{
+    "brands": ["cosrx", "beauty-of-joseon"],
+    "keywords": [],
+    "onSaleOnly": false,
+    "inStockOnly": false,
+    "excludeZeroPrice": true,
+    "mode": "mock"
+}

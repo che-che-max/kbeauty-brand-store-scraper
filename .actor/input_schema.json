@@ -6,8 +6,8 @@
     "properties": {
         "brands": {
             "sectionCaption": "1. What to collect",
-            "sectionDescription": "Pick one or more of the 30 curated official K-beauty brand Shopify stores. Leave the selection empty to scan all 30. Extra Shopify stores can be added with 'customStores' (they are added to the selection, never replaced by it).",
-            "title": "Brands (official Shopify stores)",
+            "sectionDescription": "Pick one or more of the 30 curated K-beauty brand Shopify stores. Leave the selection empty to scan all 30. Extra Shopify stores can be added with 'customStores' (they are added to the selection, never replaced by it).",
+            "title": "Brands (Shopify brand stores)",
             "type": "array",
             "editor": "select",
             "items": {
@@ -15,7 +15,7 @@
                 "enum": ["cosrx", "beauty-of-joseon", "sokoglam", "peach-and-lily", "anua", "medicube", "iunik", "roundlab", "torriden", "haruharuwonder", "krave-beauty", "glow-recipe", "aprilskin", "mediheal", "by-wishtrend", "then-i-met-you", "celimax", "rovectin", "house-of-hur", "mixsoon", "tirtir", "innisfree-us", "sulwhasoo-us", "laneige-us", "biodance", "holika-holika", "klairs", "seoulceuticals", "wishtrend", "manyo"],
                 "enumTitles": ["COSRX — www.cosrx.com", "Beauty of Joseon — beautyofjoseon.com", "Soko Glam — sokoglam.com", "Peach & Lily — peachandlily.com", "Anua — anua.com", "Medicube — medicube.us", "iUNIK — iunik.com", "Round Lab — roundlab.com", "Torriden — torriden.us", "Haruharu Wonder — haruharuwonder.com", "Krave Beauty — kravebeauty.com", "Glow Recipe — glowrecipe.com", "Aprilskin — aprilskin.us", "Mediheal — mediheal.com", "By Wishtrend — bywishtrend.com", "Then I Met You — thenimetyou.com", "Celimax — celimax.com", "Rovectin — rovectin.com", "House of Hur — houseofhur.com", "Mixsoon — mixsoon.us", "TIRTIR — tirtir.us", "Innisfree (US) — us.innisfree.com", "Sulwhasoo (US) — us.sulwhasoo.com", "Laneige (US) — us.laneige.com", "Biodance — biodance.com", "Holika Holika — holikaholika.com", "Dear, Klairs — klairs.com", "Seoul Ceuticals — seoulceuticals.com", "Wishtrend — wishtrend.com", "Ma:nyo — manyo.us"]
             },
-            "description": "Curated registry of 30 official K-beauty brand stores that expose the public Shopify products.json endpoint (verified 2026-12-25). Empty selection = all 30 brands. Selected brands and customStores are combined.",
+            "description": "Curated registry of 30 K-beauty brand Shopify stores that expose the public products.json endpoint (verified 2026-12-25). Empty selection = all 30 brands. Selected brands and customStores are combined.",
             "prefill": ["cosrx", "beauty-of-joseon"],
             "example": ["cosrx", "beauty-of-joseon", "tirtir"]
         },
@@ -100,7 +100,7 @@
                 "Mock / dry-run — bundled synthetic sample data, no network call"
             ],
             "default": "live",
-            "description": "Live mode calls https://{domain}/products.json and /meta.json on the selected Shopify stores. Mock mode never touches the network and returns deterministic synthetic products so you can try the input form, filters and output columns; every mock row has mock=true and dataSource=\"mock\" and mock runs never charge the per-row product-result event. In mock mode only the selected brands (or 4 sample brands when none are selected) are simulated, 6 samples per brand."
+            "description": "Live mode calls https://{domain}/products.json and /meta.json on the selected Shopify stores. Mock mode never touches the network and returns deterministic synthetic products so you can try the input form, filters and output columns; every mock row has mock=true and dataSource=\"mock\" and mock runs never charge the per-row product-result event. In mock mode only the selected brands (or 4 sample brands when none are selected) are simulated, 6 samples per brand. Switch from mock to live by setting mode to \"live\" — no API key or login is needed; the Actor reads each store's public products.json."
         },
         "requestDelayMs": {
             "sectionCaption": "3. Advanced — rate limits, retries and robots.txt",

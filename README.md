@@ -1,6 +1,6 @@
-# K-Beauty Brand Store Catalog — Official DTC Stores (K-뷰티 공식몰 카탈로그)
+# K-Beauty Brand Store Catalog (K-뷰티 공식몰 카탈로그)
 
-Collect **normalized product data from 30 official K-beauty brand Shopify stores** — COSRX, Beauty of Joseon, Anua, Innisfree (US), Laneige (US), Sulwhasoo (US), TIRTIR, Medicube, Mixsoon, Round Lab, Soko Glam and more — using each store's **public `products.json`** endpoint.
+Collect **normalized product data from 30 K-beauty brand Shopify stores** — COSRX, Beauty of Joseon, Anua, Innisfree (US), Laneige (US), Sulwhasoo (US), TIRTIR, Medicube, Mixsoon, Round Lab, Soko Glam and more — using each store's **public `products.json`** endpoint.
 
 Each product row includes price, compare-at price, discount %, all variants and stock, parsed size in mL/g, **price per 10 mL/g**, tags, images and description text — ready for CSV, Excel, JSON or AI agents.
 
@@ -25,7 +25,7 @@ This Actor does **not** bypass bot protection, solve CAPTCHAs, log in, or touch 
 
 Instead it reads the **public Shopify storefront JSON** that the brands themselves publish:
 
-- `GET https://{domain}/products.json?limit=250&page=N` — the public product catalogue
+- `GET https://{domain}/products.json?limit=250&page=N` — the public product catalog
 - `GET https://{domain}/meta.json` — store name and currency
 - `GET https://{domain}/robots.txt` — checked before every store
 
@@ -36,7 +36,7 @@ How this Actor follows Shopify's agent guidance (`agents.md`: identify agent tra
 - Honest bot User-Agent: `KBeautyBrandCatalogBot/0.1 (Apify Actor; +https://apify.com/upbeat_guidance)`
 - `respectRobotsTxt` (default **on**): robots.txt is downloaded first and a store is skipped when `/products.json` is disallowed for this user agent (a 404 robots.txt is treated as allowed; any other non-200 status skips the store)
 - `requestDelayMs` default **400 ms** between HTTP requests
-- HTTP 429 / 5xx / network errors are retried with exponential backoff + jitter (`maxRetries`, default 4); `Retry-After` is honoured on 429. HTTP 400/401/403/404 are never retried and are recorded in `SUMMARY` → `stats.brandErrors`
+- HTTP 429 / 5xx / network errors are retried with exponential backoff + jitter (`maxRetries`, default 4); `Retry-After` is honored on 429. HTTP 400/401/403/404 are never retried and are recorded in `SUMMARY` → `stats.brandErrors`
 
 ### What this Actor does not provide
 
@@ -49,6 +49,8 @@ How this Actor follows Shopify's agent guidance (`agents.md`: identify agent tra
 ---
 
 ## Quick start
+
+**First time here?** Run with `"mode": "mock"` to preview synthetic rows (6 per brand) without any network call. For real data, switch `"mode"` to `"live"`: the `brands` picker lists all 30 stores with their domains, and leaving it empty scans all 30.
 
 ### 1) Try it without any network call (mock / dry-run)
 

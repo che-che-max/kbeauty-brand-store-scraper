@@ -62,7 +62,7 @@ How this Actor follows Shopify's agent guidance (`agents.md`: identify agent tra
 }
 ```
 
-Mock mode returns deterministic synthetic products (6 per brand, titles start with `[MOCK]`). Every row has `mock: true` and `dataSource: "mock"`. **Mock runs are never charged.** Only the selected brands are simulated, or 4 sample brands (`cosrx`, `beauty-of-joseon`, `anua`, `tirtir`) when no brand is selected.
+Mock mode returns deterministic synthetic products (6 per brand, titles start with `[MOCK]`). Every row has `mock: true` and `dataSource: "mock"`. **Mock runs never charge the per-row `product-result` event** (only Apify's synthetic `apify-actor-start` event of $0.00005 per run start applies). Only the selected brands are simulated, or 4 sample brands (`cosrx`, `beauty-of-joseon`, `anua`, `tirtir`) when no brand is selected.
 
 ### 2) Live run — all 30 stores
 
@@ -148,7 +148,7 @@ Need another store? Add its domain in `customStores` (it must be a public Shopif
 | `publishedSince` | string (datepicker, `YYYY-MM-DD`) | – | Keep only products first published on or after this date (UTC). `published_at` values with offsets are converted to UTC first. |
 | `excludeZeroPrice` | boolean | `true` | Skip products whose lowest variant price is 0 (free-gift / "100% off" placeholder listings). |
 | `maxProductsPerBrand` | integer | `0` | Stop after this many matched products per brand (after filtering). `0` = no limit. Handy to cap pay-per-event cost. |
-| `mode` | `"live"` \| `"mock"` | `"live"` | `mock` uses synthetic sample data; no network call, never charged. |
+| `mode` | `"live"` \| `"mock"` | `"live"` | `mock` uses synthetic sample data; no network call, no `product-result` charge. |
 | `requestDelayMs` | integer 0–10000 | `400` | Pause between consecutive HTTP requests. |
 | `maxRetries` | integer 0–8 | `4` | Retries (exponential backoff + jitter) on 429 / 5xx / network errors. 400/401/403/404 are not retried. |
 | `respectRobotsTxt` | boolean | `true` | Download robots.txt first and skip the store if `/products.json` is disallowed. Keep on. |
@@ -264,9 +264,11 @@ The Actor uses Apify's **pay-per-event** pricing (`.actor/pay_per_event.json`):
 | Event | Price | Charged when |
 |---|---|---|
 | `product-result` | **$0.001** per event | One matched product row is pushed to the dataset in **live** mode |
+| `apify-actor-start` (Apify synthetic event) | **$0.00005** per run start | Charged automatically once per run start (up to 1 GB RAM); covers the first 5 s of compute |
 
 - **$1 per 1,000 product rows.** For comparison (Apify Store, 2026-12-25): K-beauty retailer scrapers charge $0.002–$0.004 per row (Olive Young $0.004 + $0.005 start, Hwahae $0.002–$0.004, Musinsa $0.002), generic Shopify product scrapers $0.0009–$0.001 per product.
-- **Not charged:** mock mode, products filtered out (`keywords`, `onSaleOnly`, `inStockOnly`, price/date filters, `excludeZeroPrice`, `maxProductsPerBrand`), store errors and stores skipped by robots.txt.
+- **`product-result` is not charged for:** mock mode, products filtered out (`keywords`, `onSaleOnly`, `inStockOnly`, price/date filters, `excludeZeroPrice`, `maxProductsPerBrand`), store errors and stores skipped by robots.txt.
+- Apify's synthetic `apify-actor-start` event ($0.00005) is charged once per run start by the platform (also for mock runs) and covers the first 5 seconds of compute.
 - Set `maxProductsPerBrand` (or the run's max cost option) to cap your spend. When the Apify cost limit is reached the Actor stops charging cleanly and pushes only the billed rows.
 - Standard Apify platform usage (compute) applies in addition — this Actor uses 256 MB and a full 30-store scan takes under a minute.
 
@@ -345,7 +347,7 @@ tests/                      unit tests, pipeline tests, mock input
 
 **제공하지 않는 것**: 전성분(INCI) 전체 목록(products.json에 없음), 리뷰·평점, 개인정보, 로그인·결제, 쿠폰 코드, 통화 환산. `descriptionText`는 상품 설명 글만 담습니다.
 
-**먼저 무료로 테스트**: `mode`를 `"mock"`으로 두면 네트워크 호출 없이 합성 샘플 6개/브랜드로 실행됩니다. 모든 행에 `mock: true`, `dataSource: "mock"`이 찍히고 **과금되지 않습니다**. 브랜드를 비우면 `cosrx`·`beauty-of-joseon`·`anua`·`tirtir` 4개 브랜드가 시뮬레이션됩니다.
+**먼저 무료로 테스트**: `mode`를 `"mock"`으로 두면 네트워크 호출 없이 합성 샘플 6개/브랜드로 실행됩니다. 모든 행에 `mock: true`, `dataSource: "mock"`이 찍히고 **상품 행 과금(`product-result`)은 청구되지 않습니다**(Apify의 합성 `apify-actor-start` 이벤트 $0.00005만 실행 시작당 자동 청구). 브랜드를 비우면 `cosrx`·`beauty-of-joseon`·`anua`·`tirtir` 4개 브랜드가 시뮬레이션됩니다.
 
 **입력 요약**:
 
@@ -360,7 +362,7 @@ tests/                      unit tests, pipeline tests, mock input
 | `publishedSince` | – | `YYYY-MM-DD`(UTC) 이후 첫 게시 상품만 |
 | `excludeZeroPrice` | `true` | 최저가 0원인 무료 증정/placeholder 상품 제외 |
 | `maxProductsPerBrand` | `0` | 브랜드당 최대 행 수(0=제한 없음). 비용 상한용 |
-| `mode` | `live` | `live` = 실제 수집 / `mock` = 합성 샘플(무과금) |
+| `mode` | `live` | `live` = 실제 수집 / `mock` = 합성 샘플(상품 행 과금 없음) |
 | `requestDelayMs` | `400` | 요청 사이 지연(ms), 429 발생 시 1000 등으로 상향 |
 | `maxRetries` | `4` | 429/5xx/네트워크 오류 재시도 횟수 |
 | `respectRobotsTxt` | `true` | robots.txt 확인 후 허용된 스토어만 수집 |
@@ -374,6 +376,6 @@ tests/                      unit tests, pipeline tests, mock input
 - 용량은 대표 variant 제목 → 상품 제목 → 설명 텍스트 순으로 **첫 번째 용량 토큰**을 씁니다. 묶음 표기(`50ml x 2`, `200ml+50ml`)는 곱하거나 합하지 않습니다. `ml/L/fl oz`는 mL로, `g/kg/oz`는 g으로 환산합니다(`1 fl oz = 29.5735 mL`, `1 oz = 28.3495 g`). 크기를 못 찾으면 `null`입니다(2026-12-25 실측 약 49% 상품에서 발견).
 - `descriptionText`는 HTML을 벗긴 설명 텍스트(최대 4,000자)입니다. **전성분(INCI)이 아닙니다.**
 
-**요금(페이퍼 이벤트)**: live 모드에서 데이터셋에 **매칭 상품 1행당 $0.001**($1/1,000행). mock 모드·필터로 제외된 상품·스토어 오류·robots로 건너뛴 스토어는 **무과금**. 실행 옵션의 최대 비용이나 `maxProductsPerBrand`로 상한을 둘 수 있습니다.
+**요금(페이퍼 이벤트)**: live 모드에서 데이터셋에 **매칭 상품 1행당 $0.001**($1/1,000행). mock 모드·필터로 제외된 상품·스토어 오류·robots로 건너뛴 스토어는 상품 행 과금이 없습니다. Apify 합성 `apify-actor-start` 이벤트($0.00005)는 실행 시작마다 자동 청구됩니다. 실행 옵션의 최대 비용이나 `maxProductsPerBrand`로 상한을 둘 수 있습니다.
 
 **참고(2026-12-25 실측)**: 30곳 전체 스캔은 HTTP 요청 93회, 약 45초(지연 250ms)에 상품 3,457개를 읽어 3,233행을 돌려줍니다(0원 상품 224개는 기본 필터로 제외). Apify 내 K-뷰티 경쟁 액터 가격: 올리브영 $0.004/행, 화해 $0.002~0.004/행, 무신사 $0.002/행, 범용 Shopify 스크래퍼 $0.0009~0.001/상품.

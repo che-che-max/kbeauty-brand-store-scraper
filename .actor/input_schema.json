@@ -100,7 +100,7 @@
                 "Mock / dry-run — bundled synthetic sample data, no network call"
             ],
             "default": "live",
-            "description": "Live mode calls https://{domain}/products.json and /meta.json on the selected Shopify stores. Mock mode never touches the network and returns deterministic synthetic products so you can try the input form, filters and output columns; every mock row has mock=true and dataSource=\"mock\" and mock runs are never charged. In mock mode only the selected brands (or 4 sample brands when none are selected) are simulated, 6 samples per brand."
+            "description": "Live mode calls https://{domain}/products.json and /meta.json on the selected Shopify stores. Mock mode never touches the network and returns deterministic synthetic products so you can try the input form, filters and output columns; every mock row has mock=true and dataSource=\"mock\" and mock runs never charge the per-row product-result event. In mock mode only the selected brands (or 4 sample brands when none are selected) are simulated, 6 samples per brand."
         },
         "requestDelayMs": {
             "sectionCaption": "3. Advanced — rate limits, retries and robots.txt",

@@ -257,6 +257,47 @@ class TestLivePipeline(PipelineCase):
         self.assertIn("notes", self.summary)
 
 
+class TestChargingDetection(unittest.TestCase):
+    def test_charging_configured_env_flag(self):
+        from src.main import _charging_configured
+
+        self.assertTrue(_charging_configured({"ACTOR_TEST_PAY_PER_EVENT": "true"}))
+        self.assertFalse(_charging_configured({}))
+        self.assertTrue(_charging_configured({"APIFY_ACTOR_PRICING_INFO": '{"pricingModel": "PAY_PER_EVENT"}'}))
+        self.assertFalse(_charging_configured({"APIFY_ACTOR_PRICING_INFO": "{}"}))
+
+    def test_actor_charging_configured_reads_per_event_prices(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        import src.main as main_module
+
+        def manager_for(pricing):
+            return SimpleNamespace(get_pricing_info=lambda: pricing)
+
+        pricing = SimpleNamespace(
+            pricing_model="PAY_PER_EVENT", is_pay_per_event=True, per_event_prices={"product-result": 0.001}
+        )
+        with patch.object(main_module.Actor, "get_charging_manager", return_value=manager_for(pricing)):
+            self.assertTrue(main_module._actor_charging_configured())
+
+        other_event = SimpleNamespace(
+            pricing_model="PAY_PER_EVENT", is_pay_per_event=True, per_event_prices={"keyword-result": 0.002}
+        )
+        with patch.object(main_module.Actor, "get_charging_manager", return_value=manager_for(other_event)):
+            self.assertFalse(main_module._actor_charging_configured())
+
+        free = SimpleNamespace(pricing_model=None, is_pay_per_event=False, per_event_prices={})
+        with patch.object(main_module.Actor, "get_charging_manager", return_value=manager_for(free)):
+            self.assertFalse(main_module._actor_charging_configured())
+
+        def boom():
+            raise RuntimeError("no context")
+
+        with patch.object(main_module.Actor, "get_charging_manager", side_effect=boom):
+            self.assertFalse(main_module._actor_charging_configured())
+
+
 class TestInputErrors(PipelineCase):
     def test_bad_mode_raises_input_error(self):
         with self.assertRaises(InputError):

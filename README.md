@@ -290,7 +290,7 @@ The Actor uses Apify's **pay-per-event** pricing (`.actor/pay_per_event.json`):
 
 ```bash
 pip install -r requirements.txt          # apify SDK 4.x (only needed to run the Actor)
-python -m unittest discover -s tests     # 130 unit / pipeline tests, stdlib-only for core
+python -m unittest discover -s tests     # 132 unit / pipeline tests, stdlib-only for core
 
 # Local mock run using the Apify SDK's local storage
 mkdir -p storage/key_value_stores/default

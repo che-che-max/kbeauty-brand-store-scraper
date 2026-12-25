@@ -162,8 +162,17 @@ def _actor_charging_configured() -> bool:
         pricing = Actor.get_charging_manager().get_pricing_info()
     except Exception:  # pragma: no cover - defensive
         return False
-    if pricing is None or getattr(pricing, "pricing_model", None) != "PAY_PER_EVENT":
+    if pricing is None:
         return False
+    is_ppe = getattr(pricing, "is_pay_per_event", False) or (
+        getattr(pricing, "pricing_model", None) == "PAY_PER_EVENT"
+    )
+    if not is_ppe:
+        return False
+    # Apify SDK 4.x exposes per_event_prices; the older 3.x shape is kept as a fallback.
+    prices = getattr(pricing, "per_event_prices", None)
+    if isinstance(prices, dict):
+        return "product-result" in prices
     pricing_per_event = getattr(pricing, "pricing_per_event", None)
     events = getattr(pricing_per_event, "actor_charge_events", None) or {}
     return "product-result" in events

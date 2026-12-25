@@ -3,7 +3,7 @@
     "actorSpecification": 1,
     "name": "kbeauty-brand-store-scraper",
     "title": "K-Beauty Brand Store Catalog — Official DTC Stores (K-뷰티 공식몰 카탈로그)",
-    "description": "Collect normalized product data from 30 official K-beauty brand Shopify stores (COSRX, Beauty of Joseon, Anua, Innisfree US, Laneige US, TIRTIR, ...) via their public products.json: prices, compare-at prices, discounts, variants, stock, parsed sizes in mL/g, price per 10 mL/g, tags, images and descriptions. Filter by brand, keyword, sale, stock, price or date. Free mock mode included.",
+    "description": "Collect normalized product data from 30 official K-beauty brand Shopify stores (COSRX, Beauty of Joseon, Anua, Innisfree US, TIRTIR, ...) via public products.json: prices, discounts, variants, stock, sizes in mL/g and price per 10 mL. Free mock mode included.",
     "version": "0.1",
     "buildTag": "latest",
     "meta": {
